@@ -21,13 +21,22 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-vim.g.mapleader = " "
+
 vim.g.maplocalleader = "\\"
 
 -- for plugins and shit
 require("lazy").setup({
   spec = {
-    { "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+    { 
+      "navarasu/onedark.nvim",
+      priority  = 1000,
+      config = function()
+          require('onedark').setup{
+            style = 'darker'
+          }
+          require('onedark').load()
+        end
+    },
     {
     'nvim-telescope/telescope.nvim', tag = '0.1.8',
       dependencies = { 'nvim-lua/plenary.nvim' }
